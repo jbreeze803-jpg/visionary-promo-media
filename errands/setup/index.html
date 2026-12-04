@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14233B">
+<title>Errands go-live setup: Send to Breezy</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHAAAABwCAIAAABJgmMcAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAcKADAAQAAAABAAAAcAAAAADeglGxAAAH1klEQVR4Ae2ce2wURRzHZ3b3Hm0ppS2KvJR3i4AYCFAlKv9INKKJ/sEfxhAwJvqHL0KMf0gkITHRxGii/xBIjAL6B5qoiBEDIkLpgygWoYJgSVMQpHD02tL2erd743fv5Gjurvfo/m5u28xkA3u7s7+d+cx3Zn7z2PKJs1cyFegIaHSmlCWbgAJKrAMFVAElJkBsTilUASUmQGxOKVQBJSZAbE4pVAElJkBsTilUASUmQGxOKVQBJSZAbE4pVAElJkBsTilUASUmQGxOKVQBJSZAbE4pVAElJkBsTilUASUmQGxOKVQBJSZAbM4gtpfNnGkxHIbONNQNkS12/vdhHFa9BuM8/4cpnpAKdDDC5kwRjy0TtdMF8ixogYKgYIFeduw0P3RSC0fsYpMfuLTNYmGTPVknNj5jVZUzM2rTLISGbOEz1vAn37pLv95TBKaSgILmA/PFBy9ZGmdWtOC6KfWxI6f4Gzv0aFR23ZfRy6Nmewy2fnUU1VwCTRRX/yBbuUA8tFCgICUHGUAhk6nVomaa1OyhU6qbX/i6kFJckoCOL2VeT0G69ZQc/X8BbXRlOUMLIznIACo5S4nXSYdpv3nMAkWV7+lnUVrPLFFWw5+MWaDI8m/ni5C7Irxy+NIlu+P3sj8u8J9bOPwKyUH6C4fPHzoQjvJ1Vknh2Ht0dqaDb92t9Q3a55KDW4CiyevuZz193OEYPNjHGlv51w1aV6/t/MoPxXhnulz6PWx3o7b9ew211UkIhRlmDFDTi0ITKXcLUCQlYrGBsBOYsWc5c1gkDlPgIqBwG1HfHVZ5hzicPz42e3nnXEZsQQEdMbr0Dyqg6bmM+KoCOmJ06R90UaeUPoH5XLXsYA/fdU3Tdc2pT5vPqxNx3QUULFIHSrlMGg0OhnVDv3vqpCmT7zQ0rTPQ1d5xpa9/wO/zSsbqIqAAh9Fn6gwmFjIjpu2o6+nap6gQkYj56KoVL65/eul9tePLy0BwIDR4rq1j95f7P/9qP+4aEpfrZKwpAceimWLbaxaQpQowXlnAEWtq14I8vsqWqEE46Quxljb+XZN2JRCbpR5yT9iBbd604ZUX1hoeIxKORLE8YPuz3OMxuK7/+FPDy2++fz0QlMZUL626e0gKC3KKPE6qZGvqRIbKC9BlJeyuKnZHRfIxbSJbUStWLRbnL/OLnaB0O5HhcOStjRs2vbrOhA5N06Z7K6AxtUyzpmbWwpqZe/cfMc2onLrvFqDgABpAjz4l6cC6HkalFWVYIxJHT2vBm7FNEoyB5oPLF3/4zuvCsoaivIXU/t+KmHPnzujpvlnf3OIxZLRv6ZqloSlyzTnWLyHztY9EE+umgonnn13jL/FHM87LW+HwurWPV1dVZI5GldFRAxQZRlu8ZI4o88e1HK2umrB8yQILW0QyBtO0ZkyfvKBmFtqEjBFpbo4moGgTyvzC57F7NsiturKickK5FeuFMsMwvJ7pUyflEjOznVzujiagueSn6HFGE1DM7PWFOOaPbY9V44Gu7q5gLwZFWSGa4cjFf67mEjOrqawRsqcmqwlpEeDb/97G4ZaCrKZpgRvB4ydadXsDRaYAD7T94pXWvy4Yqpcfygk0O4Nszy88MV7CZPQnX+wLDYSg1qExk851r3fnnh8CN7ozR0t6asQ/XaRQ1F0MEVMPoMRuumtBtmWn3v4vTwwjvV5Pw/GTH2/f4/H7h3PafaUlhw4379j1jc/rbK0qZ8AyfN1cEgOR3ejBdlmeqjZspWv5m3/byC9d40n1G0zf/Win4dGHHXoePIahZygUljb0dAtQOEN7m7Rt+7SSFCVhmARfEzpNoolygjDh3m95b0d908mkyZFTZ9qKMjniFqCgAzczvgM/SdHQbIaFTMx6+ryeA4ebD9X/mnb6Tpo248l2EdCY4ka46unz2cKGb4RpULj98QnmEr8vqWwk/HQXUIcZ1mPBoRGHj7uol3eYE5c8roASF4QCqoASEyA256JOCb0zPCccTkLRt0a5CKih2a57qveeB19h72XE3D6MpI648rDjIKpbgIYi7Km66MOLhEOJdd1kDa18b6OG7bvyty+jINwCFDV9wjhWNd5ZhWdsNr73qhWrl4rNn2odnbdnUhxoLr9HXdTLY6ktPvR08i/qOyZT7r1HvP1ctMTntEXOj2UstouAjiD1wz2CjeH3z7aX8sfmt57DZbvQ15fNG6PfehYaXFr7aJTxgan8vn5sVvk4YqcdXNqCynZRBlDIBJ9d2s1ZprWfbCnN8z7cr2DvGP3WU9PZ5QA/d0nqh4Ko8k1nZcglqaBlvBK6hDw/O6BhL01izTIpHbQ/sajXeIYfPSW1CONZkLH7Dm8Cx/arPNDDl84T40piG2s1+yL5gdERVp+az+JbTx3tjJzyG6oGGRtuE+/DQBt/KOOJFWLetNifGUrcoDhBPUAvhKXT+lZ+8IQGVzSx4ExhPlcbUoEiUfFREERk76ApQDeMJVK0nvjW0+GcQK78UuLJHsvH9zEgGTZM6k4f9uR/IJ+EVDbQxOupYSYMF/lERi9f5CzKfb0CSsxbAVVAiQkQm1MKVUCJCRCbUwpVQIkJEJtTClVAiQkQm1MKVUCJCRCbUwpVQIkJEJtTClVAiQkQm1MKVUCJCRCbUwpVQIkJEJtTClVAiQkQm1MKVUCJCRCbUwolBvofFJp0rqNmjmsAAAAASUVORK5CYII=">
+<style>
+:root{--navy:#14233B;--navy2:#0d182a;--navy3:#1d3254;--gold:#D4AF37;--gold2:#E6C55A;--off:#F8F5EE;--ink:#14233B;--muted:#4a5568;--line:#d9d2c0;--ok:#1d6b3a;--bad:#9b1c1c;--card:#fff;--r:16px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--off);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:#0b4f8a;text-underline-offset:3px}
+a:hover{color:var(--navy)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 6px var(--navy)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--navy);padding:12px 16px;border-radius:10px;font-weight:700;z-index:50}
+.skip:focus{left:8px}
+header.top{background:radial-gradient(120% 140% at 100% 0%,#24406b 0%,var(--navy) 55%,var(--navy2) 100%);color:#fff;padding:20px 18px 26px;border-bottom:4px solid var(--gold)}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:56px;height:56px;border-radius:14px;box-shadow:0 0 0 2px var(--gold)}
+.brand .co{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:var(--gold2)}
+.brand .by{font-size:.85rem;opacity:.85}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:18px 0 8px;font-weight:800}
+h1 span{color:var(--gold2)}
+.lead{margin:0;max-width:62ch;opacity:.95}
+.btn{appearance:none;border:2px solid transparent;border-radius:12px;min-height:48px;min-width:48px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--navy);border-color:#b8962c}
+.btn-gold:hover{filter:brightness(1.05)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy3)}
+.btn-line{background:#fff;color:var(--navy);border-color:var(--navy)}
+.btn-ghost{background:transparent;color:#fff;border-color:var(--gold2)}
+.btn-danger{background:#fff;color:var(--bad);border-color:var(--bad)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.bar{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:10px 18px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.bar .wrap{display:flex;align-items:center;gap:14px}
+.bar .meter{flex:1;min-width:0}
+.bar .ptext{font-weight:700;font-size:.95rem;display:flex;justify-content:space-between;gap:8px}
+.track{height:12px;border-radius:99px;background:#2b4166;overflow:hidden;margin-top:6px;border:1px solid #3c5682}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .4s ease}
+main{padding:18px 14px 80px}
+.note{background:#fff;border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:var(--r);padding:16px 18px;margin:16px 0}
+.note.warn{border-left-color:var(--bad)}
+.note h2{font-size:1.15rem;margin:0 0 6px}
+.note p{margin:6px 0}
+.note ul{margin:6px 0;padding-left:22px}
+nav.toc{margin:18px 0}
+nav.toc h2{font-size:1.1rem;margin:0 0 8px}
+nav.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+nav.toc a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--navy);font-weight:600}
+nav.toc a .st{font-size:.8rem;font-weight:700;color:var(--muted);white-space:nowrap}
+section.step{margin:28px 0 0;scroll-margin-top:84px}
+section.step > h2{display:flex;gap:12px;align-items:center;font-size:1.35rem;margin:0 0 6px}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-weight:800;font-size:1rem}
+.intro{margin:0 0 12px;color:var(--muted)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0;box-shadow:0 1px 0 rgba(20,35,59,.04)}
+.item.is-done{border-color:#9cc7a9;box-shadow:inset 6px 0 0 var(--ok)}
+.item h3{margin:0 0 4px;font-size:1.12rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:3px 10px;border:1px solid}
+.tag.opt{color:var(--muted);border-color:#b9b2a2;background:#f3efe5}
+.tag.ok{color:var(--ok);border-color:#9cc7a9;background:#eaf5ee}
+details{margin:8px 0;border-radius:12px;background:#faf8f2;border:1px solid #ece5d3}
+summary{min-height:48px;display:flex;align-items:center;gap:10px;padding:8px 14px;cursor:pointer;font-weight:700;color:var(--navy);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;width:10px;height:10px;border-right:3px solid var(--gold);border-bottom:3px solid var(--gold);transform:rotate(-45deg);transition:transform .2s}
+details[open] summary::before{transform:rotate(45deg)}
+.what{padding:0 16px 12px}
+.what p{margin:6px 0}
+.what ol{margin:6px 0;padding-left:22px}
+.getlink{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
+.field{margin:14px 0 0}
+.field label,.flabel{display:block;font-weight:700;margin-bottom:6px}
+.hint{display:block;font-size:.9rem;color:var(--muted);margin:-2px 0 6px}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=password],textarea,select{width:100%;min-height:48px;padding:10px 12px;border:2px solid #b9b2a2;border-radius:12px;font:inherit;color:var(--ink);background:#fff}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--navy)}
+.secret{display:flex;gap:8px}
+.secret input{flex:1;min-width:0;font-family:ui-monospace,Menlo,Consolas,monospace}
+.filebox{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filebox input[type=file]{min-height:48px;padding:8px;border:2px dashed #b9b2a2;border-radius:12px;background:#fff;max-width:100%;font:inherit}
+.fstat{font-size:.95rem;font-weight:600}
+.fstat.ok{color:var(--ok)}
+.fstat.bad{color:var(--bad)}
+.check{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:12px;padding:6px 12px;border-radius:12px;background:#f3efe5;border:1px solid #e2dac6;cursor:pointer;font-weight:700}
+.check input{width:28px;height:28px;accent-color:var(--navy);flex:none;margin:0}
+.panel{background:var(--navy);color:#fff;border-radius:20px;padding:20px;margin:32px 0 0;border:2px solid var(--gold)}
+.panel h2{margin:0 0 8px;color:var(--gold2);font-size:1.35rem}
+.panel h3{color:var(--gold2);margin:18px 0 6px;font-size:1.05rem}
+.panel p{margin:6px 0}
+.panel a{color:var(--gold2)}
+.panel label{color:#fff}
+.panel .hint{color:#d7deea}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.status{margin-top:12px;padding:12px 14px;border-radius:12px;font-weight:700;display:none}
+.status.show{display:block}
+.status.ok{background:#e6f4ea;color:#0f4d27;border:2px solid #2f8a4f}
+.status.bad{background:#fde8e8;color:#7a1414;border:2px solid #b42318}
+.status.info{background:#fff8e1;color:#5a4300;border:2px solid var(--gold)}
+.saved{font-size:.85rem;color:#d7deea}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 14px 40px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:520px){.saved{display:none}}
+@media (min-width:700px){main{padding:24px 20px 90px}.item{padding:20px 22px}header.top{padding:26px 24px 32px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (forced-colors:active){.fill{background:Highlight}.item.is-done{border:3px solid Highlight}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip"></a>
+<header class="top">
+  <div class="wrap">
+    <div class="toprow">
+      <div class="brand">
+        <img src="data:image/png;base64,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" alt="" width="56" height="56">
+        <div><div class="co">Errands Transportation</div><div class="by" data-i="by"></div></div>
+      </div>
+      <button type="button" class="btn btn-ghost" id="langBtn" lang="es"></button>
+    </div>
+    <h1 id="title"></h1>
+    <p class="lead" data-i="lead"></p>
+  </div>
+</header>
+<div class="bar" id="bar">
+  <div class="wrap">
+    <div class="meter">
+      <div class="ptext"><span id="pText"></span><span class="saved" id="savedAt"></span></div>
+      <div class="track" aria-hidden="true"><div class="fill" id="pFill"></div></div>
+    </div>
+    <a class="btn btn-gold" href="#send" data-i="toSend"></a>
+  </div>
+</div>
+<main id="main" class="wrap" tabindex="-1">
+  <div class="note warn" role="note">
+    <h2 data-i="safeH"></h2>
+    <ul>
+      <li data-i="safe1"></li>
+      <li data-i="safe2"></li>
+      <li data-i="safe3"></li>
+    </ul>
+  </div>
+  <div class="note" role="note">
+    <h2 data-i="howH"></h2>
+    <p data-i="how1"></p>
+    <p data-i="how2"></p>
+  </div>
+  <nav class="toc" aria-labelledby="tocH"><h2 id="tocH" data-i="tocH"></h2><ol id="toc"></ol></nav>
+  <div id="steps"></div>
+
+  <section class="panel" id="send" aria-labelledby="sendH" tabindex="-1">
+    <h2 id="sendH" data-i="sendH"></h2>
+    <p data-i="send1"></p>
+    <div class="field">
+      <label for="f_NOTES_TO_BREEZY" data-i="notesL"></label>
+      <span class="hint" id="h_NOTES_TO_BREEZY" data-i="notesH"></span>
+      <textarea id="f_NOTES_TO_BREEZY" data-k="NOTES_TO_BREEZY" aria-describedby="h_NOTES_TO_BREEZY" autocomplete="off"></textarea>
+    </div>
+    <div class="row"><button type="button" class="btn btn-gold" id="sendBtn"></button></div>
+    <div class="status" id="sendStatus" role="status" aria-live="polite"></div>
+
+    <h3 data-i="saveH"></h3>
+    <p data-i="save1"></p>
+    <div class="field">
+      <label for="pass" data-i="passL"></label>
+      <span class="hint" id="passH" data-i="passH"></span>
+      <div class="secret"><input type="password" id="pass" autocomplete="new-password" aria-describedby="passH" spellcheck="false"><button type="button" class="btn btn-line showbtn" aria-controls="pass" aria-pressed="false"></button></div>
+    </div>
+    <div class="row">
+      <button type="button" class="btn btn-line" id="dlBtn"></button>
+    </div>
+    <div class="field">
+      <label for="loadFile" data-i="loadL"></label>
+      <span class="hint" id="loadH" data-i="loadH"></span>
+      <div class="filebox"><input type="file" id="loadFile" accept=".json,application/json" aria-describedby="loadH"></div>
+    </div>
+    <div class="row"><button type="button" class="btn btn-line" id="loadBtn"></button></div>
+    <h3 data-i="eraseH"></h3>
+    <p data-i="erase1"></p>
+    <div class="row"><button type="button" class="btn btn-danger" id="eraseBtn"></button></div>
+    <div class="status" id="saveStatus" role="status" aria-live="polite"></div>
+  </section>
+</main>
+<footer><p data-i="foot"></p></footer>
+<div class="sr" id="announce" aria-live="polite" aria-atomic="true"></div>
+<script>
+"use strict";
+const PUBKEY = "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA02Cp+lsPCBdRzQZar0ALbPdAhSf6zeEGtbvf+YoHj8eKMgrUaStLB5MxUQLcZp1A5wed4Wo7JLupLpBIZXSf2R7yT2awE9IsiWUZzQEYL71MRGxF9YADyFdtVeTXSNZOqTb1h54LqTRCA2bcS76A5wz6TL8svoDJ9Y7aMWLUyqWqEFnSvm3B/hiW18HFLVuGNv1f0b5/T1BmWm5Xo9ZGNui1dbXvYrHj7jQfYgNsYPAeMkHg9TuumWJmRO0S3HtMiPmvaNE0q4P7Sgg/7yZxM8iqHZNOuKoqXt7mdovx2HZM+K13YFB5hHYGDv8rU2U0L/mh5wJfxZsBvlqlXf0rnd9VFYudBdIxoceFvEJzV8rJuCRSOkaFmUarSsHeJ/S7vMjYKHt9F3F66onTtoAjt+/QpVdxThlNq42Jke9pS8m87UIo3527XJ/L4+eA7V1cqAY6Rx4GBx2kHGebwqEBDrTxCDWka17vqCLuaa1KNphkA94rE9MqoKGODh5x8WYORoZf9NK2bhACtsJ6sVbS3z1JHDIjkvln/b+TP7ruLz8zhd77jgszOeWyizedq+YIK1U0jN1g/y8RvfJZcPm7XK74zpzLWcKbMGSf720G3LENNR1AtPLI9AWMMK4hG527nTyX+a1YIv17w8N1W4R/3J8EUSMDdGu4lJ5me0Sy8NECAwEAAQ==";
+const KID = "3fd554f281c85e45";
+const TOPIC = "errands-golive-nx1yxyuis0gs";
+const STORE = "errands-golive-v1";
+
+/* ---------- words ---------- */
+const W = {
+  skip:{en:"Skip to the setup steps",es:"Saltar a los pasos"},
+  by:{en:"Setup for the Errands app and website, with Visionary Software",es:"Preparación de la app y el sitio web de Errands, con Visionary Software"},
+  title:{en:"Go-live setup: <span>Send to Breezy</span>",es:"Preparación para lanzar: <span>Enviar a Breezy</span>"},
+  lead:{en:"Your new website goes live on your own web address and the Errands app goes to the App Store and Google Play. Follow the steps in order, paste each key where it goes, and send it to Breezy when you're ready. You can send it half done, too.",es:"Tu nuevo sitio web se publica en tu propia dirección web y la app de Errands llega al App Store y a Google Play. Sigue los pasos en orden, pega cada clave donde va y envíasela a Breezy cuando estés listo. También puedes enviarla a medias."},
+  toSend:{en:"Send",es:"Enviar"},
+  safeH:{en:"Never type a password here",es:"Nunca escribas una contraseña aquí"},
+  safe1:{en:"This page only asks for keys, tokens and ID numbers. Never type the password of an Apple, Google, Wix, Square or any other account, and never type a code that your phone gets when you sign in.",es:"Esta página solo pide claves, tokens y números de identificación. Nunca escribas la contraseña de una cuenta de Apple, Google, Wix, Square ni de ninguna otra, y nunca escribas un código que te llegue al celular cuando inicias sesión."},
+  safe2:{en:"Everything is locked (encrypted) on your device before it is sent. Only Breezy's computer can unlock it.",es:"Todo se cifra en tu dispositivo antes de enviarse. Solo la computadora de Breezy puede abrirlo."},
+  safe3:{en:"Use this page on your own phone or computer, not a shared one.",es:"Usa esta página en tu propio celular o computadora, no en uno compartido."},
+  howH:{en:"Your progress is saved on this device",es:"Tu avance se guarda en este dispositivo"},
+  how1:{en:"Everything you type saves by itself in this browser, on this device only, so you can close the page and come back later.",es:"Todo lo que escribes se guarda solo en este navegador, únicamente en este dispositivo, así que puedes cerrar la página y volver después."},
+  how2:{en:"To continue on another device or let a coworker help, use \"Download my progress\" at the bottom. It makes a locked file that opens with a passphrase you choose.",es:"Para seguir en otro dispositivo o para que alguien de tu equipo te ayude, usa \"Descargar mi avance\" al final. Crea un archivo protegido que se abre con una frase de acceso que eliges."},
+  tocH:{en:"Steps, in the order to do them",es:"Pasos, en el orden en que debes hacerlos"},
+  what:{en:"What is this?",es:"¿Qué es esto?"},
+  get:{en:"Open: ",es:"Abrir: "},
+  optional:{en:"Optional",es:"Opcional"},
+  doneTag:{en:"Done",es:"Listo"},
+  doneL:{en:"I have this / done",es:"Ya lo tengo / listo"},
+  show:{en:"Show",es:"Mostrar"},
+  hide:{en:"Hide",es:"Ocultar"},
+  removeFile:{en:"Remove file",es:"Quitar archivo"},
+  fileNone:{en:"No file chosen yet.",es:"Todavía no eliges un archivo."},
+  fileOk:{en:"Loaded: {n}. It stays on this device until you send.",es:"Cargado: {n}. Se queda en este dispositivo hasta que lo envíes."},
+  fileBadJson:{en:"That file isn't the right kind: it should be a .json file from Google.",es:"Ese archivo no es el correcto: debe ser un archivo .json de Google."},
+  fileBadP8:{en:"That file isn't the right kind: it should be a .p8 key file from Apple.",es:"Ese archivo no es el correcto: debe ser un archivo de clave .p8 de Apple."},
+  fileBig:{en:"That file is too big for a key file. Check that you picked the right one.",es:"Ese archivo es muy grande para ser una clave. Comprueba que elegiste el correcto."},
+  fileRemoved:{en:"File removed.",es:"Archivo quitado."},
+  stepsDone:{en:"{d} of {t}",es:"{d} de {t}"},
+  pct:{en:"{p}% done, {d} of {t} required items",es:"{p} % listo, {d} de {t} puntos obligatorios"},
+  savedAt:{en:"Saved on this device {t}",es:"Guardado en este dispositivo, {t}"},
+  itemDone:{en:"{x}: done. {p}% done in all.",es:"{x}: listo. {p} % listo en total."},
+  itemUndone:{en:"{x}: not done. {p}% done in all.",es:"{x}: pendiente. {p} % listo en total."},
+  sendH:{en:"Send to Breezy",es:"Enviar a Breezy"},
+  send1:{en:"Send whenever you like, finished or not. You can send again later; Breezy always uses the newest one. The alert on Breezy's phone only says how far along you are.",es:"Envíalo cuando quieras, terminado o no. Puedes volver a enviarlo después; Breezy siempre usa el más reciente. El aviso que le llega a Breezy al celular solo dice cuánto llevas."},
+  notesL:{en:"Anything you want to tell Breezy (optional)",es:"Algo que le quieras decir a Breezy (opcional)"},
+  notesH:{en:"Questions, what you're waiting on, the best time to call.",es:"Preguntas, qué estás esperando, la mejor hora para llamarte."},
+  sendBtn:{en:"Send to Breezy ({p}% done)",es:"Enviar a Breezy ({p} % listo)"},
+  sending:{en:"Locking and sending. One moment...",es:"Cifrando y enviando. Un momento..."},
+  sentOk:{en:"Breezy got it. Sent {t}, {p}% done. Your progress is still saved here, so you can keep going and send again.",es:"Breezy lo recibió. Enviado {t}, {p} % listo. Tu avance sigue guardado aquí, así que puedes continuar y volver a enviarlo."},
+  sentBad:{en:"It didn't go through ({e}). Nothing was lost: your progress is still saved here. Check the internet connection and press Send again.",es:"No se envió ({e}). No se perdió nada: tu avance sigue guardado aquí. Revisa la conexión a internet y presiona Enviar otra vez."},
+  noCrypto:{en:"This browser can't lock the information safely, so nothing was sent. Please use a current Safari, Chrome, Edge or Firefox.",es:"Este navegador no puede cifrar la información de forma segura, así que no se envió nada. Usa una versión actual de Safari, Chrome, Edge o Firefox."},
+  saveH:{en:"Continue on another device",es:"Continuar en otro dispositivo"},
+  save1:{en:"Choose a passphrase, then download your progress as a locked file. Send that file to the other person or device (email or a text is fine, because it's locked) and tell them the passphrase separately, for example by phone.",es:"Elige una frase de acceso y descarga tu avance como archivo protegido. Manda ese archivo a la otra persona o dispositivo (por email o mensaje está bien, porque va cifrado) y dile la frase de acceso por separado, por ejemplo por teléfono."},
+  passL:{en:"Passphrase for the progress file",es:"Frase de acceso del archivo de avance"},
+  passH:{en:"At least 10 characters. A short sentence is easy to remember. This is not an account password.",es:"Por lo menos 10 caracteres. Una frase corta es fácil de recordar. No es la contraseña de ninguna cuenta."},
+  dlBtn:{en:"Download my progress (locked file)",es:"Descargar mi avance (archivo protegido)"},
+  loadL:{en:"Progress file to load",es:"Archivo de avance para cargar"},
+  loadH:{en:"Pick the locked file, type its passphrase above, then press Load progress. It replaces what is on this device.",es:"Elige el archivo protegido, escribe su frase de acceso arriba y presiona Cargar avance. Reemplaza lo que hay en este dispositivo."},
+  loadBtn:{en:"Load progress",es:"Cargar avance"},
+  passShort:{en:"Type a passphrase of at least 10 characters first.",es:"Primero escribe una frase de acceso de por lo menos 10 caracteres."},
+  dlOk:{en:"Downloaded a locked progress file. Keep the passphrase somewhere safe.",es:"Se descargó un archivo de avance protegido. Guarda la frase de acceso en un lugar seguro."},
+  loadNoFile:{en:"Choose the progress file first.",es:"Primero elige el archivo de avance."},
+  loadOk:{en:"Progress loaded: {p}% done. You can keep going.",es:"Avance cargado: {p} % listo. Puedes continuar."},
+  loadBad:{en:"That file couldn't be opened. Check the passphrase and that it's an Errands progress file.",es:"No se pudo abrir ese archivo. Revisa la frase de acceso y que sea un archivo de avance de Errands."},
+  loadConfirm:{en:"Replace what's on this device with the loaded file?",es:"¿Reemplazar lo que hay en este dispositivo con el archivo cargado?"},
+  eraseH:{en:"When you're finished",es:"Cuando termines"},
+  erase1:{en:"After Breezy confirms he got everything, erase it from this device. This can't be undone, so download your progress first if you might need it again.",es:"Cuando Breezy confirme que recibió todo, bórralo de este dispositivo. No se puede deshacer, así que descarga tu avance primero si crees que lo vas a necesitar."},
+  eraseBtn:{en:"Erase from this device",es:"Borrar de este dispositivo"},
+  eraseConfirm:{en:"Erase every key and answer from this device? This can't be undone.",es:"¿Borrar todas las claves y respuestas de este dispositivo? No se puede deshacer."},
+  erased:{en:"Erased from this device. The page is empty now.",es:"Se borró de este dispositivo. La página está vacía."},
+  foot:{en:"Errands Transportation, Holly Hill, South Carolina. Office (803) 470-3799. Setup page by Visionary Software.",es:"Errands Transportation, Holly Hill, Carolina del Sur. Oficina (803) 470-3799. Página de preparación de Visionary Software."},
+  langBtn:{en:"Español",es:"English"},
+  langNow:{en:"Page is now in English.",es:"La página ahora está en español."}
+};
+
+/* ---------- steps (same order as the go-live plan) ---------- */
+const L = (en,es)=>({en,es});
+const SECTIONS = [
+ {id:"duns", t:L("Get a D-U-N-S number (start today)","Consigue un número D-U-N-S (empieza hoy)"),
+  intro:L("Free. Usually up to 5 business days. Apple and Google both need it before they open a company account.","Es gratis. Por lo general tarda hasta 5 días hábiles. Apple y Google lo necesitan antes de abrir una cuenta de empresa."),
+  items:[
+   {id:"duns", t:L("D-U-N-S number","Número D-U-N-S"),
+    what:L("<p>A free nine-digit business ID from Dun &amp; Bradstreet. Apple and Google use it to confirm Errands Transportation is a real company, so the app shows your company name as the seller.</p><ol><li>Open Apple's lookup tool.</li><li>Type your legal business name and address, exactly as registered with the state (not a \"doing business as\" name).</li><li>If you have a number, it shows up. If not, request one. It's free.</li><li>Never pay a website for it.</li></ol>","<p>Un número de identificación de empresa de nueve dígitos, gratis, de Dun &amp; Bradstreet. Apple y Google lo usan para confirmar que Errands Transportation es una empresa real, así la app muestra el nombre de tu empresa como vendedor.</p><ol><li>Abre la herramienta de búsqueda de Apple.</li><li>Escribe el nombre legal de tu empresa y la dirección, tal como están registrados en el estado (no un nombre comercial).</li><li>Si ya tienes número, aparece. Si no, pídelo. Es gratis.</li><li>Nunca le pagues a una página web por él.</li></ol>"),
+    link:["https://developer.apple.com/enroll/duns-lookup/","Apple D-U-N-S lookup"],
+    fields:[{k:"DUNS_NUMBER",l:L("D-U-N-S number","Número D-U-N-S"),im:"numeric",ph:"123456789"}]}
+  ]},
+ {id:"apple", t:L("Apple Developer Program ($99 a year)","Apple Developer Program (99 dólares al año)"),
+  intro:L("Enroll as a company with the D-U-N-S number. Approval usually takes a few days. Then collect the keys below.","Inscríbete como empresa con el número D-U-N-S. La aprobación suele tardar unos días. Luego consigue las claves de abajo."),
+  items:[
+   {id:"apple_enroll", t:L("Enroll as an organization","Inscríbete como organización"),
+    what:L("<p>Apple's paid membership lets Errands publish the app in the App Store under your company name. Apple asks for an Apple Account with two-step sign-in, made with a company email; the person enrolling must be allowed to sign for the company; and a working website on your domain (your current site counts, so keep it up).</p>","<p>La membresía de pago de Apple permite que Errands publique la app en el App Store con el nombre de tu empresa. Apple pide una cuenta de Apple con verificación en dos pasos, creada con un email de la empresa; la persona que la inscribe debe tener permiso para firmar por la empresa; y un sitio web que funcione en tu dominio (tu sitio actual sirve, así que no lo quites).</p>"),
+    link:["https://developer.apple.com/programs/enroll/","Apple Developer enrollment"],
+    fields:[{k:"APPLE_ACCOUNT_EMAIL",type:"email",ac:"email",l:L("Email of the company's Apple Account (not the password)","Email de la cuenta de Apple de la empresa (no la contraseña)")}]},
+   {id:"apple_team", t:L("Apple Team ID","Team ID de Apple"),
+    what:L("<p>Your company's ID at Apple. The app uses it to build, to let passkeys work, and for Sign in with Apple. Find it at developer.apple.com, Account, Membership details, Team ID: 10 letters and numbers.</p>","<p>El identificador de tu empresa en Apple. La app lo usa para compilarse, para que funcionen las llaves de acceso y para iniciar sesión con Apple. Lo encuentras en developer.apple.com, Account, Membership details, Team ID: 10 letras y números.</p>"),
+    link:["https://developer.apple.com/account","Apple Developer account"],
+    fields:[{k:"EXPO_APPLE_TEAM_ID",l:L("Team ID","Team ID"),ph:"A1B2C3D4E5"}]},
+   {id:"asc_key", t:L("App Store Connect API key (.p8 file, Key ID, Issuer ID)","Clave de API de App Store Connect (archivo .p8, Key ID, Issuer ID)"),
+    what:L("<p>Lets Breezy send app updates to Apple without ever using your password.</p><ol><li>Open App Store Connect, Users and Access, Integrations, App Store Connect API, Team Keys.</li><li>Press the plus button, name it \"Errands builds\", access App Manager, Generate.</li><li>Download the .p8 file (Apple lets you download it only once) and choose it below.</li><li>Copy the Key ID next to it and the Issuer ID shown above the list.</li></ol>","<p>Permite que Breezy mande actualizaciones de la app a Apple sin usar nunca tu contraseña.</p><ol><li>Abre App Store Connect, Users and Access, Integrations, App Store Connect API, Team Keys.</li><li>Presiona el botón de más, ponle de nombre \"Errands builds\", acceso App Manager, Generate.</li><li>Descarga el archivo .p8 (Apple deja descargarlo una sola vez) y elígelo abajo.</li><li>Copia el Key ID que aparece junto a la clave y el Issuer ID que aparece arriba de la lista.</li></ol>"),
+    link:["https://appstoreconnect.apple.com/access/integrations/api","App Store Connect API keys"],
+    fields:[{k:"EXPO_ASC_API_KEY_PATH",type:"file",kind:"p8",l:L("The .p8 key file","El archivo de clave .p8")},
+            {k:"EXPO_ASC_KEY_ID",l:L("Key ID","Key ID"),ph:"ABC123DEFG"},
+            {k:"EXPO_ASC_ISSUER_ID",l:L("Issuer ID","Issuer ID"),ph:"00000000-0000-0000-0000-000000000000"}]},
+   {id:"asc_app", t:L("App Store app record (Apple ID number)","Registro de la app en App Store Connect (número Apple ID)"),
+    what:L("<p>The app's place in App Store Connect. In App Store Connect, Apps, plus button, New App: platform iOS, name Errands, language English (U.S.), bundle ID com.errandstransportation.app, SKU errands-app. Then open App Information and copy the Apple ID, a number like 1234567890. If the bundle ID isn't in the list yet, tell Breezy and he registers it first.</p>","<p>El lugar de la app en App Store Connect. En App Store Connect, Apps, botón de más, New App: plataforma iOS, nombre Errands, idioma English (U.S.), bundle ID com.errandstransportation.app, SKU errands-app. Luego abre App Information y copia el Apple ID, un número como 1234567890. Si el bundle ID todavía no aparece en la lista, avísale a Breezy y él lo registra primero.</p>"),
+    link:["https://appstoreconnect.apple.com/apps","App Store Connect apps"],
+    fields:[{k:"ASC_APP_ID",l:L("Apple ID of the app (numbers only)","Apple ID de la app (solo números)"),im:"numeric",ph:"1234567890"}]},
+   {id:"apple_signin", t:L("Sign in with Apple key (.p8 file and Key ID)","Clave de Sign in with Apple (archivo .p8 y Key ID)"),
+    what:L("<p>Lets riders sign in with their Apple account. In Apple Developer, Keys, plus button: name it \"Errands Sign in with Apple\", check Sign in with Apple, Configure, primary App ID com.errandstransportation.app, Save, Continue, Register. Download the .p8 file and copy its Key ID.</p>","<p>Permite que los pasajeros inicien sesión con su cuenta de Apple. En Apple Developer, Keys, botón de más: ponle de nombre \"Errands Sign in with Apple\", marca Sign in with Apple, Configure, App ID principal com.errandstransportation.app, Save, Continue, Register. Descarga el archivo .p8 y copia su Key ID.</p>"),
+    link:["https://developer.apple.com/account/resources/authkeys/list","Apple Developer keys"],
+    fields:[{k:"APPLE_SIGNIN_KEY_PATH",type:"file",kind:"p8",l:L("The .p8 key file","El archivo de clave .p8")},
+            {k:"APPLE_SIGNIN_KEY_ID",l:L("Key ID","Key ID"),ph:"ABC123DEFG"}]},
+   {id:"listing", opt:true, t:L("App Store and Google Play listing wishes","Lo que quieres en la ficha del App Store y Google Play"),
+    what:L("<p>Breezy drafts the store listing for you to approve: description, keywords, support address, privacy policy address, screenshots, privacy answers, and notes for Apple's reviewer. Write anything you want said, or anything to avoid.</p>","<p>Breezy prepara la ficha de la tienda para que tú la apruebes: descripción, palabras clave, dirección de soporte, dirección de la política de privacidad, capturas de pantalla, respuestas de privacidad y notas para el revisor de Apple. Escribe lo que quieras que diga o lo que prefieras evitar.</p>"),
+    fields:[{k:"LISTING_NOTES",type:"textarea",l:L("Your wishes for the listing","Lo que quieres en la ficha")}]}
+  ]},
+ {id:"play", t:L("Google Play developer account ($25 one time)","Cuenta de desarrollador de Google Play (25 dólares, un solo pago)"),
+  intro:L("Start the same day as Apple. Choose an Organization account and use the D-U-N-S number.","Empieza el mismo día que con Apple. Elige una cuenta de organización y usa el número D-U-N-S."),
+  items:[
+   {id:"play_account", t:L("Open the Play Console account","Abre la cuenta de Play Console"),
+    what:L("<p>Google's developer account lets Errands publish the Android app. Choose Organization: it shows your company as the seller. Google's rule says a personal account made after November 13, 2023 must first run a closed test with at least 12 testers for 14 days in a row before going public; that rule is for personal accounts. Pay with a credit or debit card (prepaid cards aren't accepted).</p>","<p>La cuenta de desarrollador de Google permite que Errands publique la app de Android. Elige Organización: muestra a tu empresa como vendedor. La regla de Google dice que una cuenta personal creada después del 13 de noviembre de 2023 primero debe hacer una prueba cerrada con por lo menos 12 personas durante 14 días seguidos antes de publicarse; esa regla es para cuentas personales. Paga con tarjeta de crédito o débito (no aceptan tarjetas prepagadas).</p>"),
+    link:["https://play.google.com/console/signup","Google Play Console sign-up"],
+    fields:[{k:"PLAY_ACCOUNT_TYPE",type:"select",l:L("Account type","Tipo de cuenta"),opts:[["",L("Choose one","Elige una")],["organization",L("Organization (recommended)","Organización (recomendada)")],["personal",L("Personal","Personal")]]},
+            {k:"PLAY_ACCOUNT_EMAIL",type:"email",ac:"email",l:L("Email of the Play Console account (not the password)","Email de la cuenta de Play Console (no la contraseña)")}]},
+   {id:"play_json", t:L("Play service-account key (.json file)","Clave de la cuenta de servicio de Play (archivo .json)"),
+    what:L("<p>Lets Breezy send app updates to Google Play without your password. In Play Console, Setup, API access, follow Expo's short guide: create a service account in Google Cloud, give it the Release manager role for the Errands app in Play Console, Users and permissions, then in Google Cloud open the service account, Keys, Add key, JSON. Choose that .json file below.</p>","<p>Permite que Breezy mande actualizaciones de la app a Google Play sin tu contraseña. En Play Console, Setup, API access, sigue la guía corta de Expo: crea una cuenta de servicio en Google Cloud, dale el rol Release manager para la app de Errands en Play Console, Users and permissions, y luego en Google Cloud abre la cuenta de servicio, Keys, Add key, JSON. Elige ese archivo .json abajo.</p>"),
+    link:["https://github.com/expo/fyi/blob/main/creating-google-service-account.md","Expo guide: Google service account"],
+    fields:[{k:"GOOGLE_PLAY_SERVICE_ACCOUNT_JSON",type:"file",kind:"json",l:L("The service-account .json file","El archivo .json de la cuenta de servicio")}]},
+   {id:"play_testers", opt:true, t:L("Testers (only for a personal account)","Personas para la prueba (solo con cuenta personal)"),
+    what:L("<p>Only if you ended up with a personal account: Google needs at least 12 people with Android phones and Gmail addresses to join a closed test for 14 days in a row. Drivers, staff and family are fine. More than 12 is safer, in case someone drops out.</p>","<p>Solo si terminaste con una cuenta personal: Google necesita por lo menos 12 personas con celular Android y cuenta de Gmail que se unan a una prueba cerrada durante 14 días seguidos. Pueden ser choferes, personal o familia. Más de 12 es más seguro, por si alguien se sale.</p>"),
+    fields:[{k:"PLAY_TESTERS",type:"textarea",l:L("Tester Gmail addresses, one per line","Direcciones de Gmail de las personas, una por línea")}]}
+  ]},
+ {id:"firebase", t:L("Firebase, for Android trip alerts (free)","Firebase, para los avisos de viaje en Android (gratis)"),
+  intro:L("About 10 minutes.","Unos 10 minutos."),
+  items:[
+   {id:"firebase_gs", t:L("google-services.json","google-services.json"),
+    what:L("<p>Firebase is Google's free service that delivers alerts to Android phones, like \"Your driver is on the way\". Create a project named Errands, then Add app, Android, package name com.errandstransportation.app, Register app, and download google-services.json.</p>","<p>Firebase es el servicio gratis de Google que entrega avisos a los celulares Android, como \"Tu chofer va en camino\". Crea un proyecto llamado Errands, luego Add app, Android, nombre del paquete com.errandstransportation.app, Register app, y descarga google-services.json.</p>"),
+    link:["https://console.firebase.google.com/","Firebase console"],
+    fields:[{k:"GOOGLE_SERVICES_JSON",type:"file",kind:"json",l:L("The google-services.json file","El archivo google-services.json")}]},
+   {id:"firebase_fcm", t:L("FCM V1 key (.json file)","Clave FCM V1 (archivo .json)"),
+    what:L("<p>The key that lets the Errands server send those Android alerts. In Firebase: the gear icon, Project settings, Service accounts, Generate new private key, Generate key. Choose the .json file below. It is a private key: don't share it anywhere else.</p>","<p>La clave que permite que el servidor de Errands mande esos avisos a Android. En Firebase: el ícono del engrane, Project settings, Service accounts, Generate new private key, Generate key. Elige el archivo .json abajo. Es una clave privada: no la compartas en ningún otro lado.</p>"),
+    link:["https://console.firebase.google.com/","Firebase console"],
+    fields:[{k:"FCM_V1_SERVICE_ACCOUNT_JSON",type:"file",kind:"json",l:L("The FCM V1 .json file","El archivo .json de FCM V1")}]}
+  ]},
+ {id:"supabase", t:L("Supabase, the app's database (Pro, from $25 a month)","Supabase, la base de datos de la app (Pro, desde 25 dólares al mes)"),
+  intro:L("You don't create a project: Breezy's setup does that.","No necesitas crear un proyecto: la configuración de Breezy lo hace."),
+  items:[
+   {id:"supabase", t:L("Supabase access token","Token de acceso de Supabase"),
+    what:L("<p>Supabase holds the app's data and runs its server: trips, accounts, payments records, alerts. Sign up with the company email, open your organization's Billing and choose Pro (the free plan pauses and has no daily backups). Then Account, Access Tokens, Generate new token, name it \"Errands setup\". It starts with sbp_.</p>","<p>Supabase guarda los datos de la app y hace funcionar su servidor: viajes, cuentas, registros de pagos y avisos. Regístrate con el email de la empresa, abre Billing de tu organización y elige Pro (el plan gratis se pausa y no tiene copias de seguridad diarias). Luego Account, Access Tokens, Generate new token, con el nombre \"Errands setup\". Empieza con sbp_.</p>"),
+    link:["https://supabase.com/dashboard/account/tokens","Supabase access tokens"],
+    fields:[{k:"SUPABASE_ACCESS_TOKEN",type:"secret",l:L("Access token (starts with sbp_)","Token de acceso (empieza con sbp_)"),ph:"sbp_..."}]}
+  ]},
+ {id:"square", t:L("Square, so payments go to you","Square, para que los pagos lleguen a ti"),
+  intro:L("Use your existing Square account if you have one. No monthly fee; Square charges per card payment.","Usa tu cuenta de Square actual si ya tienes una. No hay cuota mensual; Square cobra por cada pago con tarjeta."),
+  items:[
+   {id:"square_sandbox", t:L("Square test keys (Sandbox)","Claves de prueba de Square (Sandbox)"),
+    what:L("<p>Every card payment goes straight to your Square account. Sign in to Square Developer with your Square login, Create an application named Errands, open Credentials, switch to Sandbox (test money), and copy the Sandbox Access token and Sandbox Application ID.</p>","<p>Cada pago con tarjeta llega directo a tu cuenta de Square. Inicia sesión en Square Developer con tu cuenta de Square, crea una aplicación llamada Errands, abre Credentials, cambia a Sandbox (dinero de prueba) y copia el Access token y el Application ID de Sandbox.</p>"),
+    link:["https://developer.squareup.com/apps","Square Developer"],
+    fields:[{k:"SQUARE_ACCESS_TOKEN",type:"secret",l:L("Sandbox access token","Access token de Sandbox")},
+            {k:"SQUARE_APPLICATION_ID",l:L("Sandbox application ID (starts with sandbox-sq0idb-)","Application ID de Sandbox (empieza con sandbox-sq0idb-)")}]},
+   {id:"square_prod", t:L("Square real keys (Production)","Claves reales de Square (Production)"),
+    what:L("<p>The same page, switched to Production. Breezy keeps the app on test money until you say go, then switches to real cards with these.</p>","<p>La misma página, cambiada a Production. Breezy deja la app con dinero de prueba hasta que tú digas, y luego cambia a tarjetas reales con estas claves.</p>"),
+    link:["https://developer.squareup.com/apps","Square Developer"],
+    fields:[{k:"SQUARE_PRODUCTION_ACCESS_TOKEN",type:"secret",l:L("Production access token","Access token de Production")},
+            {k:"SQUARE_PRODUCTION_APPLICATION_ID",l:L("Production application ID (starts with sq0idp-)","Application ID de Production (empieza con sq0idp-)")}]},
+   {id:"square_fee", t:L("Your Square card fee","Tu comisión de Square por tarjeta"),
+    what:L("<p>The app shares Square's card cost between you and the driver before the split. Square's help page lists 2.9% plus 30 cents for online payments on the free plan (December 2026). Check your own rate in the Square Dashboard, Settings, Account and settings, Pricing and subscriptions.</p>","<p>La app reparte el costo de la tarjeta de Square entre tú y el chofer antes de dividir el pago. La página de ayuda de Square indica 2.9 % más 30 centavos para pagos en línea con el plan gratis (diciembre de 2026). Revisa tu propia tarifa en el Square Dashboard, Settings, Account and settings, Pricing and subscriptions.</p>"),
+    link:["https://squareup.com/help/us/en/article/5068","Square fees"],
+    fields:[{k:"CARD_FEE_PERCENT",l:L("Percent per card payment","Porcentaje por pago con tarjeta"),im:"decimal",ph:"2.9"},
+            {k:"CARD_FEE_CENTS",l:L("Cents per card payment","Centavos por pago con tarjeta"),im:"numeric",ph:"30"}]},
+   {id:"square_loc", opt:true, t:L("Square location ID","ID de ubicación de Square"),
+    what:L("<p>Only if you have more than one Square location: the ID of the one that should get trip money (Square Developer, Locations). Otherwise leave it empty and the setup picks the location that takes cards.</p>","<p>Solo si tienes más de una ubicación en Square: el ID de la que debe recibir el dinero de los viajes (Square Developer, Locations). Si no, déjalo vacío y la configuración elige la ubicación que acepta tarjetas.</p>"),
+    fields:[{k:"SQUARE_LOCATION_ID",l:L("Location ID","ID de ubicación")}]}
+  ]},
+ {id:"resend", t:L("Resend, for app email (free to start)","Resend, para el email de la app (gratis al principio)"),
+  intro:L("You don't add any DNS records: the setup does it for you.","No necesitas agregar registros DNS: la configuración lo hace por ti."),
+  items:[
+   {id:"resend", t:L("Resend API key","Clave de API de Resend"),
+    what:L("<p>Sends sign-in codes and trip emails from your own domain. It uses a sub-address (send.errandstransportation.com), so your Google Workspace email isn't touched. Sign up, then API Keys, Create API key, name Errands, Full access. It starts with re_.</p>","<p>Manda los códigos para iniciar sesión y los emails de los viajes desde tu propio dominio. Usa una subdirección (send.errandstransportation.com), así que tu email de Google Workspace no se toca. Regístrate y luego API Keys, Create API key, nombre Errands, Full access. Empieza con re_.</p>"),
+    link:["https://resend.com/api-keys","Resend API keys"],
+    fields:[{k:"RESEND_API_KEY",type:"secret",l:L("API key (starts with re_)","Clave de API (empieza con re_)"),ph:"re_..."}]}
+  ]},
+ {id:"twilio", t:L("Twilio and texting registration","Twilio y el registro para mandar mensajes de texto"),
+  intro:L("The number is about $1.15 a month. The texting registration takes 1 to 3 weeks, so start it early.","El número cuesta unos 1.15 dólares al mes. El registro para mensajes tarda de 1 a 3 semanas, así que empiézalo pronto."),
+  items:[
+   {id:"twilio_keys", t:L("Twilio Account SID and Auth Token","Account SID y Auth Token de Twilio"),
+    what:L("<p>Twilio sends the one-time code that proves a phone number, texts for people who choose texts, and rings your office phone (803) 470-3799 when nobody in the office app can answer Call Errands. Sign up, add a card so it can text real people, then copy the Account SID (starts with AC) and Auth Token from the Console home.</p>","<p>Twilio manda el código que comprueba un número de teléfono, los mensajes de texto para quien los prefiera, y hace sonar el teléfono de tu oficina, (803) 470-3799, cuando nadie en la app de la oficina puede contestar Llamar a Errands. Regístrate, agrega una tarjeta para que pueda mandar mensajes a personas reales y copia el Account SID (empieza con AC) y el Auth Token en la página principal de la consola.</p>"),
+    link:["https://console.twilio.com/","Twilio console"],
+    fields:[{k:"TWILIO_ACCOUNT_SID",l:L("Account SID (starts with AC)","Account SID (empieza con AC)"),ph:"AC..."},
+            {k:"TWILIO_AUTH_TOKEN",type:"secret",l:L("Auth Token","Auth Token")}]},
+   {id:"twilio_number", t:L("Twilio phone number","Número de teléfono de Twilio"),
+    what:L("<p>Phone Numbers, Buy a number: a local US number with Voice and SMS, an 803 area code if you can. Write it like +18035550100.</p>","<p>Phone Numbers, Buy a number: un número local de Estados Unidos con Voice y SMS, de ser posible con código de área 803. Escríbelo así: +18035550100.</p>"),
+    link:["https://console.twilio.com/","Twilio console"],
+    fields:[{k:"TWILIO_NUMBER",type:"tel",l:L("Twilio number","Número de Twilio"),ph:"+18035550100"}]},
+   {id:"twilio_10dlc", t:L("US texting registration (A2P 10DLC)","Registro para mensajes en Estados Unidos (A2P 10DLC)"),
+    what:L("<p>Every US business that texts from a regular number must register its brand and what it texts about, or the phone companies block the texts. In Twilio, Messaging, Regulatory Compliance, A2P 10DLC. Fees from Twilio (December 2026): brand $4.50 one time for a low-volume business (or $46 for a standard brand), campaign check $15 one time, then about $1.50 to $10 a month. You type your EIN there yourself. Breezy can fill it in with you.</p>","<p>Toda empresa de Estados Unidos que manda mensajes desde un número normal debe registrar su marca y el tipo de mensajes que manda, o las compañías telefónicas los bloquean. En Twilio, Messaging, Regulatory Compliance, A2P 10DLC. Costos de Twilio (diciembre de 2026): marca, 4.50 dólares un solo pago para una empresa de poco volumen (o 46 dólares para una marca estándar), revisión de la campaña, 15 dólares un solo pago, y luego de 1.50 a 10 dólares al mes. Tu EIN lo escribes tú ahí. Breezy puede llenarlo contigo.</p>"),
+    link:["https://www.twilio.com/docs/messaging/compliance/a2p-10dlc","Twilio A2P 10DLC"],
+    fields:[{k:"TWILIO_10DLC_STATUS",type:"select",l:L("Where it stands","En qué va"),opts:[["",L("Choose one","Elige una")],["not-started",L("Not started","No he empezado")],["submitted",L("Submitted, waiting","Enviado, en espera")],["approved",L("Approved","Aprobado")],["help",L("I want Breezy's help","Quiero ayuda de Breezy")]]}]}
+  ]},
+ {id:"maps", t:L("MapTiler, the maps","MapTiler, los mapas"),
+  intro:L("Free to start. For a live business, MapTiler's Flex plan is $30 a month (December 2026).","Gratis al principio. Para un negocio en marcha, el plan Flex de MapTiler cuesta 30 dólares al mes (diciembre de 2026)."),
+  items:[
+   {id:"maptiler", t:L("MapTiler key","Clave de MapTiler"),
+    what:L("<p>Draws the real map in the app and the website and finds places. Sign up, then Account, API keys, and copy the default key.</p>","<p>Dibuja el mapa real en la app y en el sitio web, y busca lugares. Regístrate, luego Account, API keys, y copia la clave predeterminada.</p>"),
+    link:["https://cloud.maptiler.com/account/keys/","MapTiler API keys"],
+    fields:[{k:"MAPTILER_KEY",type:"secret",l:L("MapTiler key","Clave de MapTiler")}]},
+   {id:"google_maps", opt:true, t:L("Google Maps key","Clave de Google Maps"),
+    what:L("<p>Makes address search even better. Google gives 10,000 free address lookups a month for each kind (December 2026). Google Cloud, Google Maps Platform, Credentials, Create credentials, API key.</p>","<p>Mejora todavía más la búsqueda de direcciones. Google da 10,000 búsquedas gratis al mes de cada tipo (diciembre de 2026). Google Cloud, Google Maps Platform, Credentials, Create credentials, API key.</p>"),
+    link:["https://console.cloud.google.com/google/maps-apis/credentials","Google Maps credentials"],
+    fields:[{k:"GOOGLE_MAPS_API_KEY",type:"secret",l:L("Google Maps API key","Clave de API de Google Maps")}]}
+  ]},
+ {id:"expo", t:L("Expo, which builds the phone app (free)","Expo, que compila la app para celular (gratis)"),
+  intro:L("The free plan includes 15 iPhone and 15 Android builds a month.","El plan gratis incluye 15 compilaciones para iPhone y 15 para Android al mes."),
+  items:[
+   {id:"expo", t:L("Expo access token","Token de acceso de Expo"),
+    what:L("<p>Expo turns the app's code into the iPhone and Android apps and sends them to the stores. Sign up with the company email, then Account settings, Access tokens, Create token, name it \"Errands builds\".</p>","<p>Expo convierte el código de la app en las apps de iPhone y Android y las manda a las tiendas. Regístrate con el email de la empresa y luego Account settings, Access tokens, Create token, con el nombre \"Errands builds\".</p>"),
+    link:["https://expo.dev/settings/access-tokens","Expo access tokens"],
+    fields:[{k:"EXPO_TOKEN",type:"secret",l:L("Expo access token","Token de acceso de Expo")}]}
+  ]},
+ {id:"domain", t:L("Your domain and Cloudflare (last; we do it together)","Tu dominio y Cloudflare (al final; lo hacemos juntos)"),
+  intro:L("Your site is on Wix today and your email runs on Google Workspace. Keep the Wix site up until the switch. Never send the Wix password: we do this part on a call.","Hoy tu sitio está en Wix y tu email funciona con Google Workspace. No quites el sitio de Wix hasta el cambio. Nunca mandes la contraseña de Wix: esta parte la hacemos en una llamada."),
+  items:[
+   {id:"domain", t:L("Your current web address","Tu dirección web actual"),
+    what:L("<p>The new website replaces the old one at this same address, and the address stays yours. Check in Wix, Domains, whether the domain was bought through Wix; if it was bought somewhere else, write where. In Wix, Subscriptions, check when the plan renews and whether the domain renews separately.</p>","<p>El nuevo sitio reemplaza al anterior en esta misma dirección, y la dirección sigue siendo tuya. Revisa en Wix, Domains, si el dominio se compró en Wix; si se compró en otro lado, escribe dónde. En Wix, Subscriptions, revisa cuándo se renueva el plan y si el dominio se renueva por separado.</p>"),
+    fields:[{k:"SITE_DOMAIN",l:L("Your current web address (without https://)","Tu dirección web actual (sin https://)"),im:"url",def:"errandstransportation.com",ac:"off"},
+            {k:"DOMAIN_REGISTRAR",l:L("Where the domain was bought","Dónde se compró el dominio"),ph:"Wix"},
+            {k:"DOMAIN_RENEWAL_NOTES",type:"textarea",l:L("Wix plan and domain renewal dates (optional)","Fechas de renovación del plan de Wix y del dominio (opcional)")}]},
+   {id:"dns_copy", t:L("Copy every DNS record first","Copia primero todos los registros DNS"),
+    what:L("<p>Your email keeps working only if its records move too. In Wix, Domains, Manage DNS records: copy or screenshot everything, especially the MX records (ASPMX.L.GOOGLE.COM and ALT1 to ALT4) and the TXT records (the line that starts v=spf1, google-site-verification, google._domainkey and _dmarc). Breezy also checks them from his side before and after.</p>","<p>Tu email sigue funcionando solo si sus registros también se pasan. En Wix, Domains, Manage DNS records: copia o toma captura de todo, sobre todo los registros MX (ASPMX.L.GOOGLE.COM y de ALT1 a ALT4) y los registros TXT (la línea que empieza con v=spf1, google-site-verification, google._domainkey y _dmarc). Breezy también los revisa desde su lado antes y después.</p>"),
+    link:["https://support.wix.com/en/article/changing-nameserver-ns-records-for-a-wix-domain","Wix: changing nameservers"],
+    fields:[{k:"DNS_RECORDS",type:"textarea",l:L("Paste the records here (optional)","Pega aquí los registros (opcional)")}]},
+   {id:"cloudflare", t:L("Cloudflare account ID and API token","ID de cuenta y token de API de Cloudflare"),
+    what:L("<p>Cloudflare runs the new website and your domain's address book (DNS). Make a free account, Add a domain (Free plan), and compare its record list with your copy. Then My Profile, API Tokens, Create Token, template \"Edit Cloudflare Workers\", add a permission line Zone, DNS, Edit, set the zone to your domain, Create. Copy the token and your Account ID (home, your account, the three dots, Copy account ID).</p>","<p>Cloudflare hace funcionar el nuevo sitio web y la libreta de direcciones de tu dominio (DNS). Crea una cuenta gratis, Add a domain (plan Free), y compara su lista de registros con tu copia. Luego My Profile, API Tokens, Create Token, plantilla \"Edit Cloudflare Workers\", agrega una línea de permiso Zone, DNS, Edit, elige tu dominio, Create. Copia el token y tu Account ID (inicio, tu cuenta, los tres puntos, Copy account ID).</p>"),
+    link:["https://dash.cloudflare.com/profile/api-tokens","Cloudflare API tokens"],
+    fields:[{k:"CLOUDFLARE_ACCOUNT_ID",l:L("Account ID","Account ID")},
+            {k:"CLOUDFLARE_API_TOKEN",type:"secret",l:L("API token","Token de API")}]},
+   {id:"nameservers", t:L("Nameservers switched to Cloudflare","Nameservers cambiados a Cloudflare"),
+    what:L("<p>We do this on a call. Cloudflare shows two nameservers; in Wix, Domains, the three dots, Manage DNS records, Nameservers, Use custom nameservers, type both and Switch nameservers. It can take up to 48 hours to settle. Then send an email to and from the company address to confirm it still works. Check this box only when the switch is done.</p>","<p>Esto lo hacemos en una llamada. Cloudflare muestra dos nameservers; en Wix, Domains, los tres puntos, Manage DNS records, Nameservers, Use custom nameservers, escribe los dos y presiona Switch nameservers. Puede tardar hasta 48 horas en quedar. Luego manda un email desde y hacia la dirección de la empresa para comprobar que sigue funcionando. Marca esta casilla solo cuando el cambio esté hecho.</p>"),
+    fields:[]},
+   {id:"workers_paid", t:L("Cloudflare Workers Paid plan ($5 a month)","Plan Workers Paid de Cloudflare (5 dólares al mes)"),
+    what:L("<p>The free plan allows only 10 milliseconds of computer time per page, too tight for live prices and trips. In Cloudflare, Workers and Pages, Plans, choose Workers Paid. Check the box when it's on.</p>","<p>El plan gratis solo permite 10 milisegundos de tiempo de cómputo por página, muy poco para precios y viajes en vivo. En Cloudflare, Workers and Pages, Plans, elige Workers Paid. Marca la casilla cuando esté activo.</p>"),
+    link:["https://developers.cloudflare.com/workers/platform/pricing/","Cloudflare Workers pricing"],
+    fields:[]},
+   {id:"turn", opt:true, t:L("Call relay for strict wifi (Cloudflare TURN)","Relevo de llamadas para redes wifi estrictas (Cloudflare TURN)"),
+    what:L("<p>Helps in-app calls connect on strict work or hotel wifi. Cloudflare, Realtime, TURN, Create key: copy the Key ID and the API token. Free for the first 1,000 GB a month.</p>","<p>Ayuda a que las llamadas dentro de la app se conecten en redes wifi estrictas de trabajos u hoteles. Cloudflare, Realtime, TURN, Create key: copia el Key ID y el token de API. Gratis los primeros 1,000 GB al mes.</p>"),
+    fields:[{k:"CLOUDFLARE_TURN_KEY_ID",l:L("TURN Key ID","Key ID de TURN")},
+            {k:"CLOUDFLARE_TURN_API_TOKEN",type:"secret",l:L("TURN API token","Token de API de TURN")}]}
+  ]},
+ {id:"extras", t:L("Optional extras","Extras opcionales"),
+  intro:L("Nice to have. The app launches without them.","Son útiles, pero la app se lanza sin ellos."),
+  items:[
+   {id:"sentry", opt:true, t:L("Sentry crash reports","Informes de errores de Sentry"),
+    what:L("<p>Tells Breezy when the app crashes, before riders call you. Free Developer plan: create a React Native project, Settings, Client Keys, copy the DSN.</p>","<p>Le avisa a Breezy cuando la app falla, antes de que los pasajeros te llamen. Plan Developer gratis: crea un proyecto React Native, Settings, Client Keys, copia el DSN.</p>"),
+    link:["https://sentry.io/signup/","Sentry sign-up"],
+    fields:[{k:"SENTRY_DSN",type:"secret",l:L("DSN","DSN"),im:"url"}]},
+   {id:"apple_services", opt:true, t:L("Sign in with Apple on the website (Services ID)","Iniciar sesión con Apple en el sitio web (Services ID)"),
+    what:L("<p>Only when Breezy asks: lets riders use Sign in with Apple on the website too. In Apple Developer, Identifiers, plus button, Services IDs, identifier com.errandstransportation.app.web, then turn on Sign in with Apple and paste the website and return addresses Breezy gives you. Write the identifier here.</p>","<p>Solo cuando Breezy te lo pida: permite que los pasajeros también usen Sign in with Apple en el sitio web. En Apple Developer, Identifiers, botón de más, Services IDs, identificador com.errandstransportation.app.web; luego activa Sign in with Apple y pega las direcciones del sitio y de regreso que Breezy te dé. Escribe aquí el identificador.</p>"),
+    link:["https://developer.apple.com/account/resources/identifiers/list/serviceId","Apple Services IDs"],
+    fields:[{k:"APPLE_SERVICES_ID",l:L("Services ID","Services ID"),ph:"com.errandstransportation.app.web"}]},
+   {id:"google_signin", opt:true, t:L("Continue with Google","Continuar con Google"),
+    what:L("<p>Lets riders sign in with their Google account. Google Cloud, APIs and Services, Credentials, Create credentials, OAuth client ID, Web application. Breezy gives you the return address to paste. Apple sign-in comes with it, using the Apple key above.</p>","<p>Permite que los pasajeros inicien sesión con su cuenta de Google. Google Cloud, APIs and Services, Credentials, Create credentials, OAuth client ID, Web application. Breezy te da la dirección de regreso que debes pegar. El inicio de sesión con Apple va junto, con la clave de Apple de arriba.</p>"),
+    link:["https://console.cloud.google.com/apis/credentials","Google Cloud credentials"],
+    fields:[{k:"GOOGLE_CLIENT_ID",l:L("Client ID","Client ID")},
+            {k:"GOOGLE_CLIENT_SECRET",type:"secret",l:L("Client secret","Client secret")}]}
+  ]},
+ {id:"business", t:L("Your decisions and business details","Tus decisiones y los datos de tu empresa"),
+  intro:L("What only you can decide. You can change fees in the app later, too.","Lo que solo tú puedes decidir. También puedes cambiar las tarifas en la app después."),
+  items:[
+   {id:"biz", t:L("Business details","Datos de la empresa"),
+    what:L("<p>Shown to riders and used for the store listings. The legal name must match your state registration.</p>","<p>Se muestran a los pasajeros y se usan en las fichas de las tiendas. El nombre legal debe coincidir con tu registro en el estado.</p>"),
+    fields:[{k:"BIZ_LEGAL_NAME",l:L("Legal business name","Nombre legal de la empresa"),ac:"organization"},
+            {k:"BIZ_ADDRESS",type:"textarea",l:L("Business address","Dirección de la empresa"),ac:"street-address"},
+            {k:"BIZ_SUPPORT_EMAIL",type:"email",ac:"email",l:L("Support email shown to riders","Email de soporte que ven los pasajeros")}]},
+   {id:"owner", t:L("First owner account and office phone","Primera cuenta de dueño y teléfono de la oficina"),
+    what:L("<p>The person who becomes the first Errands office owner in the app, and the phone number riders see.</p>","<p>La persona que será la primera dueña de la oficina de Errands en la app, y el teléfono que ven los pasajeros.</p>"),
+    fields:[{k:"OWNER_EMAIL",type:"email",ac:"email",l:L("Owner's email","Email del dueño")},
+            {k:"OFFICE_PHONE",type:"tel",ac:"tel",l:L("Office phone","Teléfono de la oficina"),def:"(803) 470-3799"}]},
+   {id:"fees", t:L("Fees","Tarifas"),
+    what:L("<p>Confirm or change the booking, admin, per-mile, late-cancel and no-show fees. Write \"keep as is\" if they're fine.</p>","<p>Confirma o cambia las tarifas de reserva, administración, por milla, cancelación tardía y no presentarse. Escribe \"dejar igual\" si están bien.</p>"),
+    fields:[{k:"FEES_NOTES",type:"textarea",l:L("Your fee decisions","Tus decisiones sobre las tarifas")}]},
+   {id:"legal", t:L("Terms and privacy approved by your lawyer","Términos y privacidad aprobados por tu abogado"),
+    what:L("<p>Breezy gives you drafts written for this app (location sharing, Square payments, texting, deleting an account). Have your lawyer approve them, then check the box.</p>","<p>Breezy te da borradores escritos para esta app (ubicación compartida, pagos con Square, mensajes de texto, borrar una cuenta). Pide a tu abogado que los apruebe y luego marca la casilla.</p>"),
+    fields:[{k:"LEGAL_NOTES",type:"textarea",l:L("Changes your lawyer asked for (optional)","Cambios que pidió tu abogado (opcional)")}]},
+   {id:"media", opt:true, t:L("Logo originals and photos","Logotipo original y fotos"),
+    what:L("<p>If you have the original logo files or photos, share a Dropbox or Google Drive link.</p>","<p>Si tienes los archivos originales del logotipo o fotos, comparte un enlace de Dropbox o Google Drive.</p>"),
+    fields:[{k:"MEDIA_LINK",type:"url",l:L("Link to the files","Enlace a los archivos"),im:"url",ac:"url"}]}
+  ]}
+];
+
+/* ---------- state ---------- */
+let lang = "en";
+let st = {v:{}, f:{}, done:{}, manual:{}, lang:"en", updated:0};
+const $ = (s,r=document)=>r.querySelector(s);
+const txt = []; // [node, wordsObj, mode]
+function tr(o){return (o && (o[lang] ?? o.en)) || "";}
+function fill(s,m){return s.replace(/\{(\w)\}/g,(_,k)=>m[k]??"");}
+function bind(node,o,mode="text"){txt.push([node,o,mode]);paint(node,o,mode);return node;}
+function paint(node,o,mode){const s=tr(o); if(mode==="html") node.innerHTML=s; else if(mode==="aria") node.setAttribute("aria-label",s); else node.textContent=s;}
+function el(tag,attrs={},kids=[]){const n=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(v==null)continue;if(k==="class")n.className=v;else n.setAttribute(k,v);}for(const c of [].concat(kids))if(c!=null)n.append(c);return n;}
+const required = ()=>SECTIONS.flatMap(s=>s.items).filter(i=>!i.opt);
+function progress(){const r=required();const d=r.filter(i=>st.done[i.id]).length;return{d,t:r.length,p:Math.round(100*d/r.length)};}
+let annT; function announce(s){const a=$("#announce");clearTimeout(annT);a.textContent="";annT=setTimeout(()=>{a.textContent=s;},60);}
+
+function load(){try{const s=JSON.parse(localStorage.getItem(STORE)||"null");if(s&&typeof s==="object")st=Object.assign({v:{},f:{},done:{},manual:{}},s);}catch(e){} lang=st.lang||((navigator.language||"").toLowerCase().startsWith("es")?"es":"en");}
+let saveT; function save(now){clearTimeout(saveT);const go=()=>{st.updated=Date.now();st.lang=lang;try{localStorage.setItem(STORE,JSON.stringify(st));}catch(e){} showSaved();};if(now)go();else saveT=setTimeout(go,250);}
+function showSaved(){const n=$("#savedAt");if(!st.updated){n.textContent="";return;}const t=new Date(st.updated).toLocaleTimeString(lang==="es"?"es-MX":"en-US",{hour:"numeric",minute:"2-digit"});n.textContent=fill(tr(W.savedAt),{t});}
+
+/* ---------- build ---------- */
+function build(){
+  const toc=$("#toc"), host=$("#steps");
+  SECTIONS.forEach((s,si)=>{
+    const hid="h_"+s.id;
+    const sec=el("section",{class:"step",id:"s_"+s.id,"aria-labelledby":hid});
+    const h=el("h2",{id:hid},[el("span",{class:"num","aria-hidden":"true"},String(si+1))]);
+    const ht=el("span"); bind(ht,{en:"Step "+(si+1)+". "+s.t.en,es:"Paso "+(si+1)+". "+s.t.es}); h.append(ht); sec.append(h);
+    sec.append(bind(el("p",{class:"intro"}),s.intro));
+    const tocA=el("a",{href:"#s_"+s.id}); const tl=el("span"); bind(tl,{en:(si+1)+". "+s.t.en,es:(si+1)+". "+s.t.es}); const ts=el("span",{class:"st",id:"toc_"+s.id}); tocA.append(tl,ts); toc.append(el("li",{},tocA));
+    s.items.forEach(it=>sec.append(buildItem(it)));
+    host.append(sec);
+  });
+}
+function buildItem(it){
+  const art=el("article",{class:"item",id:"i_"+it.id,"aria-labelledby":"t_"+it.id});
+  const h=el("h3",{id:"t_"+it.id}); const ht=el("span"); bind(ht,it.t); h.append(ht);
+  if(it.opt) h.append(bind(el("span",{class:"tag opt"}),W.optional));
+  const dt=el("span",{class:"tag ok",id:"dt_"+it.id,hidden:""}); bind(dt,W.doneTag); h.append(dt);
+  art.append(h);
+  const d=el("details"); d.append(bind(el("summary"),W.what)); const w=el("div",{class:"what"}); bind(w,it.what,"html"); d.append(w);
+  if(it.link){const a=el("a",{href:it.link[0],target:"_blank",rel:"noopener noreferrer",class:"getlink"}); bind(a,{en:W.get.en+it.link[1],es:W.get.es+it.link[1]}); w.append(el("p",{},a));}
+  art.append(d);
+  for(const f of it.fields) art.append(buildField(f,it));
+  const cb=el("input",{type:"checkbox",id:"c_"+it.id});
+  cb.checked=!!st.done[it.id];
+  cb.addEventListener("change",()=>{st.done[it.id]=cb.checked;st.manual[it.id]=true;save();refresh();announce(fill(tr(cb.checked?W.itemDone:W.itemUndone),{x:tr(it.t),p:progress().p}));});
+  const lab=el("label",{class:"check",for:"c_"+it.id}); lab.append(cb); lab.append(bind(el("span"),W.doneL));
+  art.append(lab);
+  return art;
+}
+function buildField(f,it){
+  const id="f_"+f.k, hid="fs_"+f.k;
+  const wrap=el("div",{class:"field"});
+  if(f.type==="file"){
+    wrap.append(bind(el("label",{for:id}),f.l));
+    const box=el("div",{class:"filebox"});
+    const inp=el("input",{type:"file",id,accept:f.kind==="p8"?".p8,.txt,application/pkcs8,text/plain":".json,application/json","aria-describedby":hid});
+    const rm=el("button",{type:"button",class:"btn btn-line"}); bind(rm,W.removeFile);
+    const stat=el("span",{class:"fstat",id:hid,role:"status"});
+    const show=()=>{const x=st.f[f.k]; stat.className="fstat"+(x?" ok":""); stat.textContent=x?fill(tr(W.fileOk),{n:x.name}):tr(W.fileNone); rm.hidden=!x;};
+    stat._repaint=show; txt.push([stat,null,"fn",show]);
+    inp.addEventListener("change",async()=>{
+      const file=inp.files&&inp.files[0]; if(!file)return;
+      if(file.size>200000){stat.className="fstat bad";stat.textContent=tr(W.fileBig);inp.value="";return;}
+      const text=await file.text();
+      let ok=true; if(f.kind==="json"){try{JSON.parse(text);}catch(e){ok=false;}} else ok=/BEGIN PRIVATE KEY/.test(text);
+      if(!ok){stat.className="fstat bad";stat.textContent=tr(f.kind==="json"?W.fileBadJson:W.fileBadP8);inp.value="";return;}
+      st.f[f.k]={name:file.name.replace(/[^\w.\- ]/g,"_").slice(0,80),text}; inp.value=""; save(); show(); autoDone(it);
+    });
+    rm.addEventListener("click",()=>{delete st.f[f.k];save();show();announce(tr(W.fileRemoved));inp.focus();});
+    box.append(inp,rm); wrap.append(box,stat); show();
+    return wrap;
+  }
+  wrap.append(bind(el("label",{for:id}),f.l));
+  let inp;
+  if(f.type==="textarea") inp=el("textarea",{id,autocomplete:f.ac||"off",spellcheck:"true"});
+  else if(f.type==="select"){inp=el("select",{id});for(const[v,o]of f.opts){const op=el("option",{value:v});bind(op,o);inp.append(op);}}
+  else {
+    const type=f.type==="secret"?"password":(f.type||"text");
+    inp=el("input",{id,type,autocomplete:f.type==="secret"?"off":(f.ac||"off"),inputmode:f.im||(f.type==="email"?"email":f.type==="tel"?"tel":null),placeholder:f.ph||null,spellcheck:"false",autocapitalize:"off",autocorrect:"off","data-1p-ignore":f.type==="secret"?"true":null,"data-lpignore":f.type==="secret"?"true":null});
+  }
+  inp.dataset.k=f.k;
+  const cur=st.v[f.k]; inp.value=cur!=null?cur:(f.def||"");
+  if(cur==null&&f.def){st.v[f.k]=f.def;}
+  inp.addEventListener("input",()=>{st.v[f.k]=inp.value;save();});
+  inp.addEventListener("change",()=>{st.v[f.k]=inp.value.trim();save();autoDone(it);});
+  if(f.type==="secret"){
+    const row=el("div",{class:"secret"}); const b=el("button",{type:"button",class:"btn btn-line showbtn","aria-controls":id,"aria-pressed":"false"});
+    row.append(inp,b); wrap.append(row);
+  } else wrap.append(inp);
+  return wrap;
+}
+function autoDone(it){
+  if(st.manual[it.id]||!it.fields.length)return;
+  const all=it.fields.every(f=>f.type==="file"?!!st.f[f.k]:String(st.v[f.k]||"").trim()!=="");
+  if(all&&!st.done[it.id]){st.done[it.id]=true;$("#c_"+it.id).checked=true;save();refresh();announce(fill(tr(W.itemDone),{x:tr(it.t),p:progress().p}));}
+}
+function wireShow(){
+  document.addEventListener("click",e=>{const b=e.target.closest(".showbtn");if(!b)return;const i=document.getElementById(b.getAttribute("aria-controls"));const on=i.type==="password";i.type=on?"text":"password";b.setAttribute("aria-pressed",String(on));paintShow(b);});
+}
+function paintShow(b){const i=document.getElementById(b.getAttribute("aria-controls"));b.textContent=tr(i.type==="password"?W.show:W.hide);}
+function refresh(){
+  const {d,t,p}=progress();
+  $("#pText").textContent=fill(tr(W.pct),{p,d,t});
+  $("#pFill").style.width=p+"%";
+  $("#sendBtn").textContent=fill(tr(W.sendBtn),{p});
+  for(const s of SECTIONS){
+    const r=s.items.filter(i=>!i.opt); const dd=r.filter(i=>st.done[i.id]).length;
+    $("#toc_"+s.id).textContent=r.length?fill(tr(W.stepsDone),{d:dd,t:r.length}):tr(W.optional);
+    for(const it of s.items){const on=!!st.done[it.id];$("#i_"+it.id).classList.toggle("is-done",on);$("#dt_"+it.id).hidden=!on;}
+  }
+}
+function applyLang(){
+  document.documentElement.lang=lang;
+  for(const [n,o,m,fn] of txt){ if(m==="fn") fn(); else paint(n,o,m); }
+  $("#title").innerHTML=tr(W.title);
+  document.querySelectorAll("[data-i]").forEach(n=>{n.textContent=tr(W[n.dataset.i]);});
+  const lb=$("#langBtn"); lb.textContent=tr(W.langBtn); lb.setAttribute("lang",lang==="en"?"es":"en");
+  for(const id of ["dlBtn","loadBtn","eraseBtn"]) $("#"+id).textContent=tr(W[id]);
+  document.querySelectorAll(".showbtn").forEach(paintShow);
+  refresh(); showSaved();
+}
+
+/* ---------- crypto helpers ---------- */
+const b64=(buf)=>{const u=new Uint8Array(buf);let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s);};
+const unb64=(s)=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function haveCrypto(){return !!(window.crypto&&crypto.subtle&&window.isSecureContext!==false);}
+function payload(){
+  const {d,t,p}=progress();
+  const v={}; for(const[k,x]of Object.entries(st.v)){const s=String(x??"").trim(); if(s) v[k]=s;}
+  const ta=$("#f_NOTES_TO_BREEZY"); if(ta.value.trim()) v.NOTES_TO_BREEZY=ta.value.trim();
+  return {kind:"errands-golive",v:1,ts:new Date().toISOString(),lang,progress:{percent:p,done:d,total:t},done:Object.keys(st.done).filter(k=>st.done[k]),values:v,files:st.f};
+}
+async function seal(obj){
+  const der=unb64(PUBKEY);
+  const pub=await crypto.subtle.importKey("spki",der,{name:"RSA-OAEP",hash:"SHA-256"},false,["encrypt"]);
+  const key=await crypto.subtle.generateKey({name:"AES-GCM",length:256},true,["encrypt"]);
+  const raw=await crypto.subtle.exportKey("raw",key);
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const data=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(JSON.stringify(obj)));
+  const wrapped=await crypto.subtle.encrypt({name:"RSA-OAEP"},pub,raw);
+  return {v:1,kid:KID,alg:"RSA-OAEP-256+A256GCM",iv:b64(iv),wrappedKey:b64(wrapped),data:b64(data),ts:obj.ts,progress:{percent:obj.progress.percent,done:obj.progress.done,total:obj.progress.total,items:obj.done}};
+}
+async function passKey(pass,salt,iter){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+function setStatus(id,cls,s){const n=$("#"+id);n.className="status show "+cls;n.textContent=s;}
+
+/* ---------- actions ---------- */
+let sending=false;
+async function send(){
+  if(sending)return; const btn=$("#sendBtn");
+  if(!haveCrypto()){setStatus("sendStatus","bad",tr(W.noCrypto));return;}
+  sending=true; btn.disabled=true; setStatus("sendStatus","info",tr(W.sending));
+  try{
+    const obj=payload(); const env=await seal(obj); const body=JSON.stringify(env);
+    const p=obj.progress; const title="Errands setup "+p.percent+"% sent ("+p.done+" of "+p.total+" done)";
+    const headers={"Title":title,"Tags":"package","Priority":"high"};
+    let res;
+    if(body.length>4000){
+      headers["Filename"]="errands-golive-"+obj.ts.replace(/[:.]/g,"-")+".json";
+      headers["Message"]="Encrypted Errands go-live setup, "+p.percent+"% done. Run errands-golive-inbox.";
+      res=await fetch("https://ntfy.sh/"+TOPIC,{method:"PUT",headers,body:new Blob([body],{type:"application/json"}),referrerPolicy:"no-referrer",cache:"no-store"});
+    } else {
+      res=await fetch("https://ntfy.sh/"+TOPIC,{method:"POST",headers,body,referrerPolicy:"no-referrer",cache:"no-store"});
+    }
+    if(res.status===200){
+      const t=new Date().toLocaleString(lang==="es"?"es-MX":"en-US",{dateStyle:"medium",timeStyle:"short"});
+      setStatus("sendStatus","ok",fill(tr(W.sentOk),{t,p:p.percent}));
+      st.lastSent=Date.now(); save(true);
+    } else {
+      let e="HTTP "+res.status; try{const j=await res.json(); if(j&&j.error) e+=": "+j.error;}catch(_){}
+      setStatus("sendStatus","bad",fill(tr(W.sentBad),{e}));
+    }
+  }catch(err){setStatus("sendStatus","bad",fill(tr(W.sentBad),{e:String(err&&err.message||err)}));}
+  finally{sending=false;btn.disabled=false;}
+}
+async function download(){
+  const pass=$("#pass").value;
+  if(pass.length<10){setStatus("saveStatus","bad",tr(W.passShort));$("#pass").focus();return;}
+  if(!haveCrypto()){setStatus("saveStatus","bad",tr(W.noCrypto));return;}
+  const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12)), iter=600000;
+  const key=await passKey(pass,salt,iter);
+  st.v.NOTES_TO_BREEZY=$("#f_NOTES_TO_BREEZY").value;
+  const data=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(JSON.stringify(st)));
+  const file=JSON.stringify({kind:"errands-golive-progress",v:1,kdf:{name:"PBKDF2-SHA256",iter,salt:b64(salt)},iv:b64(iv),data:b64(data),ts:new Date().toISOString()});
+  const a=el("a",{href:URL.createObjectURL(new Blob([file],{type:"application/json"})),download:"errands-setup-progress-"+new Date().toISOString().slice(0,10)+".json"});
+  document.body.append(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);
+  setStatus("saveStatus","ok",tr(W.dlOk));
+}
+async function loadFile(){
+  const f=$("#loadFile").files[0]; const pass=$("#pass").value;
+  if(!f){setStatus("saveStatus","bad",tr(W.loadNoFile));$("#loadFile").focus();return;}
+  if(pass.length<10){setStatus("saveStatus","bad",tr(W.passShort));$("#pass").focus();return;}
+  try{
+    const j=JSON.parse(await f.text()); if(j.kind!=="errands-golive-progress") throw 0;
+    const key=await passKey(pass,unb64(j.kdf.salt),j.kdf.iter);
+    const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(j.iv)},key,unb64(j.data));
+    const s=JSON.parse(new TextDecoder().decode(plain));
+    if(!confirm(tr(W.loadConfirm)))return;
+    st=Object.assign({v:{},f:{},done:{},manual:{}},s); lang=st.lang||lang; save(true);
+    rehydrate(); setStatus("saveStatus","ok",fill(tr(W.loadOk),{p:progress().p}));
+  }catch(e){setStatus("saveStatus","bad",tr(W.loadBad));}
+}
+function rehydrate(){
+  document.querySelectorAll("[data-k]").forEach(n=>{n.value=st.v[n.dataset.k]??"";});
+  for(const it of SECTIONS.flatMap(s=>s.items)) $("#c_"+it.id).checked=!!st.done[it.id];
+  applyLang();
+}
+function erase(){
+  if(!confirm(tr(W.eraseConfirm)))return;
+  try{localStorage.removeItem(STORE);}catch(e){}
+  st={v:{},f:{},done:{},manual:{},lang,updated:0};
+  for(const s of SECTIONS)for(const it of s.items)for(const f of it.fields)if(f.def)st.v[f.k]=f.def;
+  $("#pass").value=""; $("#loadFile").value="";
+  rehydrate(); $("#sendStatus").className="status";
+  try{localStorage.removeItem(STORE);}catch(e){}
+  st.updated=0; showSaved();
+  setStatus("saveStatus","ok",tr(W.erased));
+}
+
+/* ---------- start ---------- */
+load(); build(); wireShow();
+$("#f_NOTES_TO_BREEZY").value=st.v.NOTES_TO_BREEZY||"";
+$("#f_NOTES_TO_BREEZY").addEventListener("input",e=>{st.v.NOTES_TO_BREEZY=e.target.value;save();});
+$("#langBtn").addEventListener("click",()=>{lang=lang==="en"?"es":"en";applyLang();save(true);announce(tr(W.langNow));});
+$("#sendBtn").addEventListener("click",send);
+$("#dlBtn").addEventListener("click",download);
+$("#loadBtn").addEventListener("click",loadFile);
+$("#eraseBtn").addEventListener("click",erase);
+applyLang();
+</script>
+</body>
+</html>
