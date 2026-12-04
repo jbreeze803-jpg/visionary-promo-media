@@ -376,6 +376,14 @@ const SECTIONS = [
     link:["https://dashboard.stripe.com/webhooks","Stripe webhooks"],
     fields:[{k:"STRIPE_WEBHOOK_SECRET",type:"secret",l:L("Signing secret (starts with whsec_)","Signing secret (empieza con whsec_)"),ph:"whsec_..."}]}
   ]},
+ {id:"anthropic", t:L("Anthropic, for the Help assistant (pay for what you use)","Anthropic, para el asistente de Ayuda (pagas solo lo que usas)"),
+  intro:L("The Help assistant answers riders' and drivers' everyday questions, and the problem reviewer settles small, clear trip problems. Both use Claude, made by Anthropic. About 1 to 3 cents a question and 5 to 10 cents a reviewed problem, roughly $45 a month at 50 questions and 5 problems a day (December 2026). Without this key the app shows a marked test assistant and every problem goes to a person.","El asistente de Ayuda contesta las preguntas de todos los días de pasajeros y choferes, y el revisor de problemas resuelve problemas de viaje pequeños y claros. Los dos usan Claude, de Anthropic. Cuesta de 1 a 3 centavos por pregunta y de 5 a 10 centavos por problema revisado, unos 45 dólares al mes con 50 preguntas y 5 problemas al día (diciembre de 2026). Sin esta clave, la app muestra un asistente de prueba marcado como tal y todos los problemas los atiende una persona."),
+  items:[
+   {id:"anthropic_key", t:L("Anthropic API key","Clave de API de Anthropic"),
+    what:L("<p>Sign up at the Anthropic Console with the company email. In Settings, Billing, add the company card and buy a small amount of credit (for example $25). In Settings, Limits, set a monthly spend limit (for example $25 to start); the app also has its own daily budget you can change any time. Then Settings, API keys, Create key, name it \"Errands\", and copy it. It starts with sk-ant-. It goes only to the server, never into the app or the website.</p>","<p>Regístrate en la consola de Anthropic con el email de la empresa. En Settings, Billing, agrega la tarjeta de la empresa y compra un poco de crédito (por ejemplo, 25 dólares). En Settings, Limits, pon un límite de gasto al mes (por ejemplo, 25 dólares para empezar); la app también tiene su propio presupuesto diario que puedes cambiar cuando quieras. Luego Settings, API keys, Create key, con el nombre \"Errands\", y cópiala. Empieza con sk-ant-. Solo va al servidor, nunca a la app ni al sitio web.</p>"),
+    link:["https://console.anthropic.com/settings/keys","Anthropic Console"],
+    fields:[{k:"ANTHROPIC_API_KEY",type:"secret",l:L("API key (starts with sk-ant-)","Clave de API (empieza con sk-ant-)"),ph:"sk-ant-..."}]}
+  ]},
  {id:"resend", t:L("Resend, for app email (free to start)","Resend, para el email de la app (gratis al principio)"),
   intro:L("You don't add any DNS records: the setup does it for you.","No necesitas agregar registros DNS: la configuración lo hace por ti."),
   items:[
